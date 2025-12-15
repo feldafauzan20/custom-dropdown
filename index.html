@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./src/output.css" />
+    <title>Custom Dropdown</title>
+  </head>
+  <body class="bg-gray-50 p-8">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-3xl font-bold text-center mb-8">CUSTOM DROPDOWNS</h1>
+
+      <div class="custom-dropdown relative w-full max-w-sm">
+        <div
+          class="dropdown-header border-2 border-gray-800 rounded-lg px-4 py-3 bg-white cursor-pointer flex justify-between items-center"
+        >
+          <span class="selected-text">Select an Item</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div
+          class="dropdown-list hidden absolute w-full mt-2 border-2 border-gray-800 rounded-lg bg-white overflow-hidden shadow-lg z-10"
+        >
+          <div
+            class="dropdown-item px-4 py-3 cursor-pointer hover:bg-gray-100 border-b border-gray-200 flex justify-between items-center"
+            data-value="First Item"
+          >
+            <span>First Item</span>
+          </div>
+          <div
+            class="dropdown-item px-4 py-3 cursor-pointer hover:bg-gray-100 border-b border-gray-200 flex justify-between items-center"
+            data-value="Second Item"
+          >
+            <span>Second Item</span>
+          </div>
+          <div
+            class="dropdown-item px-4 py-3 cursor-pointer hover:bg-gray-100 border-b border-gray-200 flex justify-between items-center"
+            data-value="Third Item"
+          >
+            <span>Third Item</span>
+          </div>
+          <div
+            class="dropdown-item px-4 py-3 cursor-pointer hover:bg-gray-100 border-b border-gray-200 flex justify-between items-center"
+            data-value="Fourth Item"
+          >
+            <span>Fourth Item</span>
+          </div>
+          <div
+            class="dropdown-item px-4 py-3 cursor-pointer hover:bg-gray-100 flex justify-between items-center"
+            data-value="Fifth Item"
+          >
+            <span>Fifth Item</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const dropdown = document.querySelector(".custom-dropdown");
+      const dropdownHeader = dropdown.querySelector(".dropdown-header");
+      const dropdownList = dropdown.querySelector(".dropdown-list");
+      const selectedText = dropdown.querySelector(".selected-text");
+      const arrow = dropdown.querySelector(".arrow");
+      const dropdownItems = dropdown.querySelectorAll(".dropdown-item");
+
+      // Toggle dropdown
+      dropdownHeader.addEventListener("click", () => {
+        dropdownList.classList.toggle("hidden");
+        arrow.textContent = dropdownList.classList.contains("hidden")
+          ? "▼"
+          : "▲";
+      });
+
+      // Select item
+      dropdownItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          selectedText.textContent = item.dataset.value;
+          dropdownList.classList.add("hidden");
+          arrow.textContent = "▼";
+
+          // Remove previous checkmark
+          dropdownItems.forEach((i) => {
+            i.classList.remove("selected");
+            const checkmark = i.querySelector(".checkmark");
+            if (checkmark) checkmark.remove();
+          });
+
+          // Add checkmark to selected item
+          item.classList.add("selected");
+          const checkmark = document.createElement("span");
+          checkmark.className = "checkmark";
+          checkmark.textContent = "✓";
+          item.appendChild(checkmark);
+        });
+      });
+
+      // Close dropdown when clicking outside
+      document.addEventListener("click", (e) => {
+        if (!dropdown.contains(e.target)) {
+          dropdownList.classList.add("hidden");
+          arrow.textContent = "▼";
+        }
+      });
+    </script>
+  </body>
+</html>
